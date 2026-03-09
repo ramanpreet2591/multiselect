@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Carousel – Work Experience for Express Entry</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #e0e0e0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      padding: 40px 20px;
+    }
+
+    /* ── Slide shell ── */
+    .slide {
+      width: 1080px;
+      min-height: 1350px;
+      background: #f2f2f2;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    }
+
+    /* ── Bottom red bar ── */
+    .slide::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 18px;
+      background: #cc0000;
+    }
+
+    /* ════════════════════════════════
+       HEADER (logos row)
+    ════════════════════════════════ */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 36px 50px 28px;
+      border-bottom: 3px solid #cc0000;
+      background: #fff;
+    }
+
+    /* ── Left logo: Canada Immigration Advisors ── */
+    .logo-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-left .icon-wrap {
+      width: 74px; height: 74px;
+      border: 3px solid #cc0000;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: #fff;
+    }
+    .logo-left .icon-wrap svg { width: 58px; height: 58px; }
+    .logo-left .brand-name {
+      font-size: 18px; font-weight: 800;
+      color: #cc0000;
+      line-height: 1.25;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .logo-left .brand-name span { color: #111; }
+
+    /* ── Right logo: RCIC-IRB ── */
+    .logo-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 2.5px solid #cc0000;
+      border-radius: 14px;
+      padding: 10px 20px;
+      background: #fff;
+    }
+    .logo-right .rcic-icon {
+      width: 60px; height: 60px;
+      border: 2.5px solid #cc0000;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-right .rcic-icon svg { width: 46px; height: 46px; }
+    .logo-right .rcic-text { line-height: 1.2; }
+    .logo-right .rcic-title {
+      font-size: 28px; font-weight: 900;
+      color: #cc0000; letter-spacing: 1px;
+    }
+    .logo-right .rcic-sub {
+      font-size: 11.5px; font-weight: 600;
+      color: #333; letter-spacing: 0.3px;
+    }
+    .logo-right .tm { font-size: 9px; vertical-align: super; color: #555; }
+
+    /* ════════════════════════════════
+       SLIDE BODIES
+    ════════════════════════════════ */
+    .body {
+      flex: 1;
+      padding: 60px 70px 90px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Generic heading ── */
+    .slide-title {
+      font-size: 56px;
+      font-weight: 900;
+      color: #cc0000;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .slide-emoji { font-size: 54px; margin-bottom: 10px; display: block; }
+    .slide-subtitle {
+      font-size: 26px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 40px;
+      line-height: 1.35;
+    }
+
+    /* ── Section block ── */
+    .section { margin-bottom: 46px; }
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 3px solid #cc0000;
+    }
+    .section-title.red { color: #cc0000; }
+
+    /* ── Arrow bullets ── */
+    ul.arrows {
+      list-style: none;
+      margin-top: 8px;
+    }
+    ul.arrows li {
+      font-size: 24px;
+      font-weight: 600;
+      color: #111;
+      padding: 7px 0 7px 36px;
+      position: relative;
+      line-height: 1.4;
+    }
+    ul.arrows li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #cc0000;
+      font-weight: 900;
+    }
+
+    /* ── Checkmark bullets ── */
+    ul.checks {
+      list-style: none;
+      margin-top: 8px;
+    }
+    ul.checks li {
+      font-size: 24px;
+      font-weight: 600;
+      color: #111;
+      padding: 7px 0 7px 38px;
+      position: relative;
+      line-height: 1.4;
+    }
+    ul.checks li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #cc0000;
+      font-weight: 900;
+    }
+
+    /* ── Warning box ── */
+    .warn-box {
+      background: #fff3cd;
+      border-left: 8px solid #cc0000;
+      padding: 22px 26px;
+      border-radius: 8px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #cc0000;
+      margin-top: 30px;
+    }
+
+    /* ── Timeline badge ── */
+    .timeline {
+      display: inline-block;
+      background: #cc0000;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 10px 28px;
+      border-radius: 50px;
+      margin-top: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Example box ── */
+    .example-box {
+      background: #fff;
+      border: 2.5px solid #cc0000;
+      border-radius: 14px;
+      padding: 28px 34px;
+      margin: 20px 0;
+    }
+    .example-box .ex-label {
+      font-size: 20px; font-weight: 800;
+      color: #cc0000; margin-bottom: 12px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 3px;
+      background: #cc0000;
+      margin: 28px 0;
+      border-radius: 2px;
+      opacity: 0.25;
+    }
+
+    /* ────────────────────────────────
+       SLIDE 1 – HOOK
+    ──────────────────────────────── */
+    .slide-1 .body {
+      padding-top: 50px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .slide-1 .hook-badge {
+      background: #111;
+      color: #fff;
+      font-size: 19px;
+      font-weight: 800;
+      padding: 8px 22px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .slide-1 .main-title {
+      font-size: 74px;
+      font-weight: 900;
+      color: #cc0000;
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+    .slide-1 .main-title span.lightning { font-size: 70px; }
+    .slide-1 .sub-line {
+      font-size: 32px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.4;
+      margin-bottom: 50px;
+    }
+    .slide-1 .sub-line em {
+      color: #cc0000; font-style: normal; font-weight: 900;
+    }
+    .slide-1 .swipe-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #111;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      padding: 18px 36px;
+      border-radius: 50px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .slide-1 .swipe-cta span { font-size: 26px; }
+    /* accent stripe on slide 1 */
+    .slide-1 .accent-stripe {
+      height: 12px;
+      background: linear-gradient(90deg, #cc0000, #ff4444, #cc0000);
+      margin: 44px 0 0;
+      border-radius: 6px;
+      width: 220px;
+    }
+
+    /* ────────────────────────────────
+       LAST SLIDE – CTA / Consultation
+    ──────────────────────────────── */
+    .slide-last .body {
+      padding: 0;
+      flex-direction: row;
+      align-items: stretch;
+      position: relative;
+    }
+    .slide-last .cta-left {
+      flex: 1.15;
+      padding: 70px 56px 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slide-last .cta-title {
+      font-size: 62px;
+      font-weight: 900;
+      color: #cc0000;
+      line-height: 1.1;
+      margin-bottom: 28px;
+    }
+    .slide-last .cta-divider {
+      height: 4px;
+      background: #cc0000;
+      width: 100%;
+      margin-bottom: 28px;
+    }
+    .slide-last .cta-body {
+      font-size: 26px;
+      font-weight: 600;
+      color: #222;
+      line-height: 1.6;
+      margin-bottom: 44px;
+    }
+    .slide-last .cta-icons {
+      display: flex;
+      gap: 28px;
+    }
+    .slide-last .cta-icons span {
+      font-size: 32px;
+      color: #cc0000;
+    }
+    .slide-last .cta-right {
+      flex: 0.85;
+      background: linear-gradient(160deg, #f9f9f9 0%, #ececec 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 24px;
+      overflow: hidden;
+    }
+    /* Consultant silhouette placeholder */
+    .consultant-figure {
+      width: 320px;
+      height: 700px;
+      position: relative;
+    }
+    .consultant-figure svg {
+      width: 100%; height: 100%;
+    }
+
+    /* ── Print: one slide per page ── */
+    @media print {
+      body { background: none; gap: 0; padding: 0; }
+      .slide { box-shadow: none; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     REUSABLE HEADER SNIPPET (repeated per slide via template)
+     ═══════════════════════════════════════ -->
+
+<!-- ══════════ SLIDE 1 – HOOK ══════════ -->
+<div class="slide slide-1">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-left">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <!-- Globe -->
+          <circle cx="50" cy="54" r="34" fill="none" stroke="#cc0000" stroke-width="4"/>
+          <ellipse cx="50" cy="54" rx="18" ry="34" fill="none" stroke="#cc0000" stroke-width="3"/>
+          <line x1="16" y1="54" x2="84" y2="54" stroke="#cc0000" stroke-width="3"/>
+          <line x1="50" y1="20" x2="50" y2="88" stroke="#cc0000" stroke-width="3"/>
+          <!-- Maple leaf -->
+          <path d="M50 14 L53 21 L60 19 L57 25 L65 27 L58 31 L62 38 L55 35 L55 44 L50 40 L45 44 L45 35 L38 38 L42 31 L35 27 L43 25 L40 19 L47 21 Z" fill="#cc0000"/>
+          <!-- Airplane -->
+          <path d="M68 20 L80 14 L77 26 L70 25 Z" fill="#cc0000"/>
+          <path d="M72 22 L68 30 L74 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="brand-name">Canada<br><span>Immigration</span><br>Advisors</div>
+    </div>
+    <div class="logo-right">
+      <div class="rcic-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#cc0000" stroke-width="3.5"/>
+          <path d="M40 18 L43 28 L54 28 L45 35 L48 46 L40 39 L32 46 L35 35 L26 28 L37 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="rcic-text">
+        <div class="rcic-title">RCIC-IRB<span class="tm">™</span></div>
+        <div class="rcic-sub">Regulated Canadian<br>Immigration Consultant</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+    <div class="hook-badge">Express Entry Category Draws</div>
+    <div class="main-title">
+      <span class="lightning">⚡</span> 4 Ways<br>to Build<br>Work Experience
+    </div>
+    <div class="sub-line">
+      Category draws have the<br>
+      <em>LOWEST CRS cut-offs</em> —<br>
+      here's how to qualify
+    </div>
+    <div class="accent-stripe"></div>
+    <div style="height:50px"></div>
+    <div class="swipe-cta">
+      SWIPE <span>›››</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ SLIDE 2 – KEY RULES ══════════ -->
+<div class="slide slide-2">
+  <div class="header">
+    <div class="logo-left">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="54" r="34" fill="none" stroke="#cc0000" stroke-width="4"/>
+          <ellipse cx="50" cy="54" rx="18" ry="34" fill="none" stroke="#cc0000" stroke-width="3"/>
+          <line x1="16" y1="54" x2="84" y2="54" stroke="#cc0000" stroke-width="3"/>
+          <line x1="50" y1="20" x2="50" y2="88" stroke="#cc0000" stroke-width="3"/>
+          <path d="M50 14 L53 21 L60 19 L57 25 L65 27 L58 31 L62 38 L55 35 L55 44 L50 40 L45 44 L45 35 L38 38 L42 31 L35 27 L43 25 L40 19 L47 21 Z" fill="#cc0000"/>
+          <path d="M68 20 L80 14 L77 26 L70 25 Z" fill="#cc0000"/>
+          <path d="M72 22 L68 30 L74 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="brand-name">Canada<br><span>Immigration</span><br>Advisors</div>
+    </div>
+    <div class="logo-right">
+      <div class="rcic-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#cc0000" stroke-width="3.5"/>
+          <path d="M40 18 L43 28 L54 28 L45 35 L48 46 L40 39 L32 46 L35 35 L26 28 L37 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="rcic-text">
+        <div class="rcic-title">RCIC-IRB<span class="tm">™</span></div>
+        <div class="rcic-sub">Regulated Canadian<br>Immigration Consultant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <span class="slide-emoji">📋</span>
+    <div class="slide-title">What You Need<br>to Know:</div>
+
+    <div class="section">
+      <div class="section-title">Full-Time = 30 Hours/Week</div>
+      <ul class="arrows">
+        <li>1,560 hours/year</li>
+        <li>Extra hours DON'T count faster</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">12 Months Required</div>
+      <ul class="arrows">
+        <li>Updated from 6 months (Feb 2026)</li>
+        <li>Must be within past 3 years</li>
+        <li>Does NOT need to be continuous</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Work Can Be:</div>
+      <ul class="arrows">
+        <li>Full-time OR equivalent part-time</li>
+        <li>From one or multiple employers</li>
+        <li>In Canada or abroad (depends on category)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ SLIDE 3 – IMPORTANT DISTINCTION ══════════ -->
+<div class="slide slide-3">
+  <div class="header">
+    <div class="logo-left">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="54" r="34" fill="none" stroke="#cc0000" stroke-width="4"/>
+          <ellipse cx="50" cy="54" rx="18" ry="34" fill="none" stroke="#cc0000" stroke-width="3"/>
+          <line x1="16" y1="54" x2="84" y2="54" stroke="#cc0000" stroke-width="3"/>
+          <line x1="50" y1="20" x2="50" y2="88" stroke="#cc0000" stroke-width="3"/>
+          <path d="M50 14 L53 21 L60 19 L57 25 L65 27 L58 31 L62 38 L55 35 L55 44 L50 40 L45 44 L45 35 L38 38 L42 31 L35 27 L43 25 L40 19 L47 21 Z" fill="#cc0000"/>
+          <path d="M68 20 L80 14 L77 26 L70 25 Z" fill="#cc0000"/>
+          <path d="M72 22 L68 30 L74 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="brand-name">Canada<br><span>Immigration</span><br>Advisors</div>
+    </div>
+    <div class="logo-right">
+      <div class="rcic-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#cc0000" stroke-width="3.5"/>
+          <path d="M40 18 L43 28 L54 28 L45 35 L48 46 L40 39 L32 46 L35 35 L26 28 L37 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="rcic-text">
+        <div class="rcic-title">RCIC-IRB<span class="tm">™</span></div>
+        <div class="rcic-sub">Regulated Canadian<br>Immigration Consultant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <span class="slide-emoji">⚠️</span>
+    <div class="slide-title">3 Different<br>Work Experience<br>Rules:</div>
+
+    <div class="section">
+      <div class="section-title">1. Program Eligibility (CEC/FSW/FST)</div>
+      <ul class="arrows">
+        <li>Specific requirements per stream</li>
+        <li>CEC: Must be in Canada, TEER 0–3, valid work permit</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. CRS Points</div>
+      <ul class="arrows">
+        <li>Canadian + foreign experience counts</li>
+        <li>Work from past 10 years eligible</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. Category Eligibility</div>
+      <ul class="arrows">
+        <li>12 months in a listed occupation</li>
+        <li>Some categories include TEER 4–5 jobs</li>
+        <li>Some require Canadian experience only</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      These rules are DIFFERENT — don't confuse them!
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ SLIDE 4 – METHOD 1 ══════════ -->
+<div class="slide slide-4">
+  <div class="header">
+    <div class="logo-left">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="54" r="34" fill="none" stroke="#cc0000" stroke-width="4"/>
+          <ellipse cx="50" cy="54" rx="18" ry="34" fill="none" stroke="#cc0000" stroke-width="3"/>
+          <line x1="16" y1="54" x2="84" y2="54" stroke="#cc0000" stroke-width="3"/>
+          <line x1="50" y1="20" x2="50" y2="88" stroke="#cc0000" stroke-width="3"/>
+          <path d="M50 14 L53 21 L60 19 L57 25 L65 27 L58 31 L62 38 L55 35 L55 44 L50 40 L45 44 L45 35 L38 38 L42 31 L35 27 L43 25 L40 19 L47 21 Z" fill="#cc0000"/>
+          <path d="M68 20 L80 14 L77 26 L70 25 Z" fill="#cc0000"/>
+          <path d="M72 22 L68 30 L74 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="brand-name">Canada<br><span>Immigration</span><br>Advisors</div>
+    </div>
+    <div class="logo-right">
+      <div class="rcic-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#cc0000" stroke-width="3.5"/>
+          <path d="M40 18 L43 28 L54 28 L45 35 L48 46 L40 39 L32 46 L35 35 L26 28 L37 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="rcic-text">
+        <div class="rcic-title">RCIC-IRB<span class="tm">™</span></div>
+        <div class="rcic-sub">Regulated Canadian<br>Immigration Consultant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <span class="slide-emoji">✅</span>
+    <div class="slide-title">Method 1:<br>Full-Time<br>Continuous</div>
+    <div class="slide-subtitle">The simplest approach</div>
+
+    <div class="example-box">
+      <div class="ex-label">Example</div>
+      <ul class="arrows">
+        <li>Work 30 hrs/week for 12 months straight</li>
+        <li>Can switch employers mid-way</li>
+        <li>Keep same NOC code throughout</li>
+      </ul>
+    </div>
+
+    <div class="timeline">⏱ Timeline: 12 months</div>
+
+    <div class="divider"></div>
+    <div style="font-size:26px; font-weight:700; color:#111; margin-top:10px;">
+      This is the <span style="color:#cc0000; font-weight:900;">fastest path</span> if you can work full-time.
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ SLIDE 5 – METHOD 2 ══════════ -->
+<div class="slide slide-5">
+  <div class="header">
+    <div class="logo-left">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="54" r="34" fill="none" stroke="#cc0000" stroke-width="4"/>
+          <ellipse cx="50" cy="54" rx="18" ry="34" fill="none" stroke="#cc0000" stroke-width="3"/>
+          <line x1="16" y1="54" x2="84" y2="54" stroke="#cc0000" stroke-width="3"/>
+          <line x1="50" y1="20" x2="50" y2="88" stroke="#cc0000" stroke-width="3"/>
+          <path d="M50 14 L53 21 L60 19 L57 25 L65 27 L58 31 L62 38 L55 35 L55 44 L50 40 L45 44 L45 35 L38 38 L42 31 L35 27 L43 25 L40 19 L47 21 Z" fill="#cc0000"/>
+          <path d="M68 20 L80 14 L77 26 L70 25 Z" fill="#cc0000"/>
+          <path d="M72 22 L68 30 L74 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="brand-name">Canada<br><span>Immigration</span><br>Advisors</div>
+    </div>
+    <div class="logo-right">
+      <div class="rcic-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#cc0000" stroke-width="3.5"/>
+          <path d="M40 18 L43 28 L54 28 L45 35 L48 46 L40 39 L32 46 L35 35 L26 28 L37 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="rcic-text">
+        <div class="rcic-title">RCIC-IRB<span class="tm">™</span></div>
+        <div class="rcic-sub">Regulated Canadian<br>Immigration Consultant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <span class="slide-emoji">✅</span>
+    <div class="slide-title">Method 2:<br>Full-Time in<br>Separate Periods</div>
+    <div class="slide-subtitle">Work doesn't need to be continuous!</div>
+
+    <div class="example-box">
+      <div class="ex-label">Example</div>
+      <ul class="arrows">
+        <li>6 months full-time (30 hrs/week) with Employer A</li>
+        <li>Take a break (even 6–12 months)</li>
+        <li>6 months full-time with Employer B</li>
+        <li>Same NOC code for both jobs</li>
+      </ul>
+    </div>
+
+    <div class="timeline">⏱ Timeline: 12+ months (with breaks)</div>
+
+    <div class="divider"></div>
+    <div style="font-size:26px; font-weight:700; color:#111; margin-top:10px;">
+      As long as both periods fall within <span style="color:#cc0000; font-weight:900;">past 3 years</span> = you qualify.
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ SLIDE 6 – METHOD 3 ══════════ -->
+<div class="slide slide-6">
+  <div class="header">
+    <div class="logo-left">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="54" r="34" fill="none" stroke="#cc0000" stroke-width="4"/>
+          <ellipse cx="50" cy="54" rx="18" ry="34" fill="none" stroke="#cc0000" stroke-width="3"/>
+          <line x1="16" y1="54" x2="84" y2="54" stroke="#cc0000" stroke-width="3"/>
+          <line x1="50" y1="20" x2="50" y2="88" stroke="#cc0000" stroke-width="3"/>
+          <path d="M50 14 L53 21 L60 19 L57 25 L65 27 L58 31 L62 38 L55 35 L55 44 L50 40 L45 44 L45 35 L38 38 L42 31 L35 27 L43 25 L40 19 L47 21 Z" fill="#cc0000"/>
+          <path d="M68 20 L80 14 L77 26 L70 25 Z" fill="#cc0000"/>
+          <path d="M72 22 L68 30 L74 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="brand-name">Canada<br><span>Immigration</span><br>Advisors</div>
+    </div>
+    <div class="logo-right">
+      <div class="rcic-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#cc0000" stroke-width="3.5"/>
+          <path d="M40 18 L43 28 L54 28 L45 35 L48 46 L40 39 L32 46 L35 35 L26 28 L37 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="rcic-text">
+        <div class="rcic-title">RCIC-IRB<span class="tm">™</span></div>
+        <div class="rcic-sub">Regulated Canadian<br>Immigration Consultant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <span class="slide-emoji">✅</span>
+    <div class="slide-title">Method 3:<br>Part-Time Over<br>Longer Period</div>
+    <div class="slide-subtitle">Can only work part-time? No problem.</div>
+
+    <div class="example-box">
+      <div class="ex-label">Example</div>
+      <ul class="arrows">
+        <li>Work 15 hrs/week for 2 years</li>
+        <li>15 hrs × 104 weeks = 1,560 hours</li>
+        <li>Equals 1 year full-time equivalent</li>
+      </ul>
+    </div>
+
+    <div class="timeline">⏱ Timeline: 24 months</div>
+
+    <div class="divider"></div>
+    <div style="font-size:26px; font-weight:700; color:#111; margin-top:10px;">
+      Same result — just takes <span style="color:#cc0000; font-weight:900;">longer to accumulate.</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ SLIDE 7 – METHOD 4 ══════════ -->
+<div class="slide slide-7">
+  <div class="header">
+    <div class="logo-left">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="54" r="34" fill="none" stroke="#cc0000" stroke-width="4"/>
+          <ellipse cx="50" cy="54" rx="18" ry="34" fill="none" stroke="#cc0000" stroke-width="3"/>
+          <line x1="16" y1="54" x2="84" y2="54" stroke="#cc0000" stroke-width="3"/>
+          <line x1="50" y1="20" x2="50" y2="88" stroke="#cc0000" stroke-width="3"/>
+          <path d="M50 14 L53 21 L60 19 L57 25 L65 27 L58 31 L62 38 L55 35 L55 44 L50 40 L45 44 L45 35 L38 38 L42 31 L35 27 L43 25 L40 19 L47 21 Z" fill="#cc0000"/>
+          <path d="M68 20 L80 14 L77 26 L70 25 Z" fill="#cc0000"/>
+          <path d="M72 22 L68 30 L74 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="brand-name">Canada<br><span>Immigration</span><br>Advisors</div>
+    </div>
+    <div class="logo-right">
+      <div class="rcic-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#cc0000" stroke-width="3.5"/>
+          <path d="M40 18 L43 28 L54 28 L45 35 L48 46 L40 39 L32 46 L35 35 L26 28 L37 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="rcic-text">
+        <div class="rcic-title">RCIC-IRB<span class="tm">™</span></div>
+        <div class="rcic-sub">Regulated Canadian<br>Immigration Consultant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <span class="slide-emoji">✅</span>
+    <div class="slide-title">Method 4:<br>Multiple<br>Part-Time Jobs</div>
+    <div class="slide-subtitle">Combine hours from different employers!</div>
+
+    <div class="example-box">
+      <div class="ex-label">Example</div>
+      <ul class="arrows">
+        <li>Job A: 15 hrs/week</li>
+        <li>Job B: 15 hrs/week</li>
+        <li>Total: 30 hrs/week = full-time equivalent</li>
+      </ul>
+    </div>
+
+    <div class="section" style="margin-top:30px;">
+      <div class="section-title">Requirements:</div>
+      <ul class="arrows">
+        <li>Both jobs must be <strong>SAME NOC code</strong></li>
+        <li>Both must be paid positions</li>
+        <li>Duties must match NOC description</li>
+      </ul>
+    </div>
+
+    <div class="timeline">⏱ Timeline: 12 months</div>
+  </div>
+</div>
+
+
+<!-- ══════════ SLIDE 8 – KEY TAKEAWAYS / CTA ══════════ -->
+<div class="slide slide-8">
+  <div class="header">
+    <div class="logo-left">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="54" r="34" fill="none" stroke="#cc0000" stroke-width="4"/>
+          <ellipse cx="50" cy="54" rx="18" ry="34" fill="none" stroke="#cc0000" stroke-width="3"/>
+          <line x1="16" y1="54" x2="84" y2="54" stroke="#cc0000" stroke-width="3"/>
+          <line x1="50" y1="20" x2="50" y2="88" stroke="#cc0000" stroke-width="3"/>
+          <path d="M50 14 L53 21 L60 19 L57 25 L65 27 L58 31 L62 38 L55 35 L55 44 L50 40 L45 44 L45 35 L38 38 L42 31 L35 27 L43 25 L40 19 L47 21 Z" fill="#cc0000"/>
+          <path d="M68 20 L80 14 L77 26 L70 25 Z" fill="#cc0000"/>
+          <path d="M72 22 L68 30 L74 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="brand-name">Canada<br><span>Immigration</span><br>Advisors</div>
+    </div>
+    <div class="logo-right">
+      <div class="rcic-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#cc0000" stroke-width="3.5"/>
+          <path d="M40 18 L43 28 L54 28 L45 35 L48 46 L40 39 L32 46 L35 35 L26 28 L37 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="rcic-text">
+        <div class="rcic-title">RCIC-IRB<span class="tm">™</span></div>
+        <div class="rcic-sub">Regulated Canadian<br>Immigration Consultant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <span class="slide-emoji">💡</span>
+    <div class="slide-title">Key<br>Takeaways:</div>
+
+    <ul class="checks" style="margin-bottom:40px;">
+      <li>You need <strong>12 months</strong> (not 6) as of Feb 2026</li>
+      <li>Work doesn't have to be <strong>continuous</strong></li>
+      <li>Part-time work counts if <strong>hours add up</strong></li>
+      <li>Stay in the <strong>SAME NOC code</strong> throughout</li>
+    </ul>
+
+    <div style="background:#fff; border-radius:16px; padding:36px 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+      <div style="font-size:26px; font-weight:700; color:#111; margin-bottom:18px; line-height:1.5;">
+        📌 Save this post<br>
+        📩 DM for eligibility check<br>
+        🔗 Link in bio to book consultation
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ LAST SLIDE – CONSULTATION CTA ══════════ -->
+<div class="slide slide-last">
+  <div class="header">
+    <div class="logo-left">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="54" r="34" fill="none" stroke="#cc0000" stroke-width="4"/>
+          <ellipse cx="50" cy="54" rx="18" ry="34" fill="none" stroke="#cc0000" stroke-width="3"/>
+          <line x1="16" y1="54" x2="84" y2="54" stroke="#cc0000" stroke-width="3"/>
+          <line x1="50" y1="20" x2="50" y2="88" stroke="#cc0000" stroke-width="3"/>
+          <path d="M50 14 L53 21 L60 19 L57 25 L65 27 L58 31 L62 38 L55 35 L55 44 L50 40 L45 44 L45 35 L38 38 L42 31 L35 27 L43 25 L40 19 L47 21 Z" fill="#cc0000"/>
+          <path d="M68 20 L80 14 L77 26 L70 25 Z" fill="#cc0000"/>
+          <path d="M72 22 L68 30 L74 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="brand-name">Canada<br><span>Immigration</span><br>Advisors</div>
+    </div>
+    <div class="logo-right">
+      <div class="rcic-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#cc0000" stroke-width="3.5"/>
+          <path d="M40 18 L43 28 L54 28 L45 35 L48 46 L40 39 L32 46 L35 35 L26 28 L37 28 Z" fill="#cc0000"/>
+        </svg>
+      </div>
+      <div class="rcic-text">
+        <div class="rcic-title">RCIC-IRB<span class="tm">™</span></div>
+        <div class="rcic-sub">Regulated Canadian<br>Immigration Consultant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="cta-left">
+      <div class="cta-title">Immigration<br>Consultation –<br>PR Pathway</div>
+      <div class="cta-divider"></div>
+      <div class="cta-body">
+        Click the <strong>LINK IN BIO</strong> to<br>
+        book a 1:1 consult with our<br>
+        Licensed Immigration<br>
+        Consultant
+      </div>
+      <div class="cta-icons">
+        <span>♡</span>
+        <span>○</span>
+        <span>✈</span>
+        <span>⊡</span>
+      </div>
+    </div>
+    <div class="cta-right">
+      <!-- Consultant silhouette (SVG stand-in) -->
+      <svg viewBox="0 0 320 700" xmlns="http://www.w3.org/2000/svg" style="width:320px;height:700px;">
+        <!-- Body / blazer -->
+        <ellipse cx="160" cy="610" rx="110" ry="90" fill="#fff"/>
+        <!-- Jacket -->
+        <path d="M80 500 Q100 460 160 450 Q220 460 240 500 L260 700 L60 700 Z" fill="#cc0000" opacity="0.15"/>
+        <!-- Inner shirt -->
+        <path d="M130 470 L160 490 L190 470 L195 700 L125 700 Z" fill="#cc0000" opacity="0.25"/>
+        <!-- Neck -->
+        <rect x="148" y="380" width="24" height="75" rx="12" fill="#f5c5a3"/>
+        <!-- Head -->
+        <ellipse cx="160" cy="330" rx="72" ry="84" fill="#f5c5a3"/>
+        <!-- Hair -->
+        <path d="M88 310 Q90 220 160 215 Q230 220 232 310 Q220 260 160 255 Q100 260 88 310 Z" fill="#2b1a0e"/>
+        <!-- Shoulders / blazer -->
+        <path d="M60 500 Q70 430 88 410 L140 450 L160 490 L180 450 L232 410 Q250 430 260 500 Z" fill="#fff" stroke="#e0e0e0" stroke-width="2"/>
+        <!-- Lapels -->
+        <path d="M140 450 L160 490 L130 500 Z" fill="#cc0000" opacity="0.3"/>
+        <path d="M180 450 L160 490 L190 500 Z" fill="#cc0000" opacity="0.3"/>
+        <!-- Smile line -->
+        <path d="M148 350 Q160 362 172 350" fill="none" stroke="#c97b5a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Eyes -->
+        <ellipse cx="143" cy="325" rx="7" ry="8" fill="#2b1a0e"/>
+        <ellipse cx="177" cy="325" rx="7" ry="8" fill="#2b1a0e"/>
+        <!-- Eye shine -->
+        <circle cx="146" cy="322" r="2.5" fill="#fff"/>
+        <circle cx="180" cy="322" r="2.5" fill="#fff"/>
+        <!-- Tablet / clipboard -->
+        <rect x="185" y="490" width="65" height="85" rx="8" fill="#e0e0e0" stroke="#ccc" stroke-width="2"/>
+        <rect x="191" y="498" width="53" height="12" rx="3" fill="#cc0000" opacity="0.4"/>
+        <rect x="191" y="515" width="40" height="6" rx="2" fill="#999"/>
+        <rect x="191" y="526" width="48" height="6" rx="2" fill="#999"/>
+        <rect x="191" y="537" width="35" height="6" rx="2" fill="#999"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
